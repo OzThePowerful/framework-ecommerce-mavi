@@ -249,6 +249,34 @@ Allure escribe resultados en `artifacts/allure-results` (configurado en
 `site`, `environment` y `browser`, y `environment.properties` resume la
 ejecución.
 
+Para ver el reporte en el navegador (requiere la CLI de Allure, paso 5
+de la instalación):
+
+```bash
+# Opción rápida: genera un reporte temporal y lo abre solo
+allure serve artifacts/allure-results
+
+# Reporte estático persistente
+allure generate artifacts/allure-results -o artifacts/allure-report --clean
+allure open artifacts/allure-report
+```
+
+Notas operativas:
+
+- `artifacts/allure-results` **acumula** todas las ejecuciones. Para un
+  reporte de una sola corrida, limpia antes de ejecutar:
+
+  ```bash
+  rd /s /q artifacts\allure-results          # Windows
+  pytest -m smoke --site viu
+  allure serve artifacts/allure-results
+  ```
+- En el detalle de cada test fallido, Allure adjunta el screenshot de
+  fallo y las evidencias del teardown automático.
+- Sin CLI de Allure, la evidencia por corrida y por caso también está
+  disponible directa en `artifacts/runs/<run_id>/<case_id>/`
+  (screenshots, logs y `manifest.json`).
+
 La evidencia por ejecución y por caso queda en:
 
 ```text
